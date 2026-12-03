@@ -439,8 +439,10 @@ class EventLoaderICS(LoaderICS):
         # Parameters of the event from ics file, if they exist:
         name = str(component.get('summary', ''))
         dt = None
+        dtstart = None
         try:
             dt = component.get('dtstart').dt
+            dtstart = dt
 
             # Convert to local timezone if it's provided:
             if hasattr(dt, "tzinfo"):
@@ -508,6 +510,10 @@ class EventLoaderICS(LoaderICS):
         new_event = UserEvent(event_id, year, month, day, name, repetition, frequency,
                               status, is_private, calendar_number, hour, minute, rrule, exdate,
                               recurrence_ids)
+        # A rule like BYDAY=MO is meant in the event's own time zone, so the
+        # series is expanded from the original DTSTART:
+        if rrule and getattr(dtstart, "tzinfo", None) is not None:
+            new_event.dtstart = dtstart
         self.user_ics_events.add_item(new_event)
 
     def load(self):
