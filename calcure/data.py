@@ -89,6 +89,8 @@ class UserEvent(Event):
         self.exdate = exdate
         # Dates (year, month, day) whose RRULE instance is replaced by a RECURRENCE-ID override:
         self.recurrence_ids = recurrence_ids or set()
+        # Time-zone aware DTSTART of an ICS series, if it had one:
+        self.dtstart = None
 
     def getDatetime(self):
         return datetime.datetime(self.year, self.month, self.day, self.hour or 0, self.minute or 0, tzinfo=tz.tzlocal())
@@ -431,7 +433,7 @@ class RepeatedEvents(Events):
                                                     event.privacy, event.calendar_number))
 
             elif event.rrule:
-                dtstart = event.getDatetime()
+                dtstart = event.dtstart or event.getDatetime()
 
                 # For infinitely repeated events, we limit them by end of the next year:
                 if 'COUNT' not in event.rrule and 'UNTIL' not in event.rrule:
@@ -462,11 +464,13 @@ class RepeatedEvents(Events):
                 # master itself is not rendered directly. Dates replaced by a
                 # RECURRENCE-ID override are skipped:
                 for date in list(rset):
+                    date = date.astimezone(tz.tzlocal())
                     if (date.year, date.month, date.day) in event.recurrence_ids:
                         continue
+                    hour, minute = (date.hour, date.minute) if event.hour is not None else (None, None)
                     self.add_item(UserRepeatedEvent(event.item_id, date.year, date.month, date.day, event.name,
                                                     event.status, event.privacy, event.calendar_number,
-                                                    event.hour, event.minute))
+                                                    hour, minute))
 
     def calculate_recurring_events(self, year, month, day, frequency):
         """Calculate the date of recurring events so that they occur in the next month or year"""
