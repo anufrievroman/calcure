@@ -27,8 +27,9 @@ class TaskSaverCSV:
                 else:
                     year, month, day = task.year, task.month, task.day
 
-                dot = "."
-                f.write(f'{year},{month},{day},"{dot*task.privacy}{task.name}",{task.status.name.lower()}')
+                # Double the quotes inside the name, so the CSV reader gets the whole name back
+                name = f'{"."*task.privacy}{task.name}'.replace('"', '""')
+                f.write(f'{year},{month},{day},"{name}",{task.status.name.lower()}')
                 for stamp in task.timer.stamps:
                     f.write(f',{str(stamp)}')
                 f.write("\n")
@@ -57,7 +58,7 @@ class EventSaverCSV:
                 else:
                     year, month, day = ev.year, ev. month, ev.day
 
-                name = f'{"."*ev.privacy}{ev.name}'
+                name = f'{"."*ev.privacy}{ev.name}'.replace('"', '""')
                 file.write(f'{ev.item_id},{year},{month},{day},"{name}",{ev.repetition},{ev.frequency.name.lower()},{ev.status.name.lower()}\n')
         dummy_file.replace(original_file)
         self.user_events.changed = False
