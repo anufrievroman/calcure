@@ -55,6 +55,8 @@ elif cf.LANG == "hu":
     from calcure.translations.hu import *
 elif cf.LANG == "si":
     from calcure.translations.si import *
+elif cf.LANG == "ar":
+    from calcure.translations.ar import *
 else:
     from calcure.translations.en import *
 
