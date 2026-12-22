@@ -3,12 +3,14 @@
 import configparser
 import csv
 import glob
+import gzip
 import os
 import datetime
 import icalendar
 import urllib.request
 import io
 import logging
+import zlib
 
 from pathlib import Path
 from dateutil import tz
@@ -283,13 +285,19 @@ class LoaderICS:
         """Parse an ics URL if it exists and networks works"""
         try:
             with urllib.request.urlopen(path) as response:
-                file = io.TextIOWrapper(response, 'utf-8')
-                return self.read_lines(file)
+                stream = response
+                if response.headers.get("Content-Encoding", "").strip().lower() == "gzip":
+                    stream = gzip.GzipFile(fileobj=response)
+                with io.TextIOWrapper(stream, 'utf-8') as file:
+                    return self.read_lines(file)
         except urllib.error.HTTPError as e_message:
             logging.error("Failed to load from %s. Probably url is wrong. %s", path, e_message)
             return ""
         except urllib.error.URLError as e_message:
             logging.error("Failed to load from %s. Probably no internet connection. %s", path, e_message)
+            return ""
+        except (gzip.BadGzipFile, EOFError, zlib.error, UnicodeDecodeError) as e_message:
+            logging.error("Failed to decode remote ICS calendar. %s", e_message)
             return ""
 
     def read_resource(self, path):
