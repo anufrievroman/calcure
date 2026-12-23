@@ -326,6 +326,19 @@ class LoaderICS:
 
         return ics_files
 
+    def _stored_date(self, dt):
+        """Convert an ICS date/datetime to the (year, month, day) used for storage.
+
+        Applies the same local-timezone and Persian conversions as DTSTART, so a
+        RECURRENCE-ID lines up with the master's generated occurrence dates.
+        """
+        if getattr(dt, "tzinfo", None) is not None:
+            dt = dt.astimezone(self.local_timezone)
+        year, month, day = dt.year, dt.month, dt.day
+        if self.use_persian_calendar:
+            year, month, day = convert_to_persian_date(year, month, day)
+        return (year, month, day)
+
 
 class TaskLoaderICS(LoaderICS):
     """Load tasks from ICS files"""
@@ -335,6 +348,7 @@ class TaskLoaderICS(LoaderICS):
         self.user_ics_tasks.done_hidden = cf.HIDE_DONE_TASKS
         self.ics_task_files = cf.ICS_TASK_FILES
         self.use_persian_calendar = cf.USE_PERSIAN_CALENDAR
+        self.local_timezone = tz.tzlocal()
 
     def parse_task(self, component, calendar_number):
         """Parse single task and add it to the user_ics_tasks"""
@@ -360,11 +374,9 @@ class TaskLoaderICS(LoaderICS):
             status = Status.DONE
 
         # Try reading task due date:
-        due_dt = None
         try:
-            due_dt = component.get('due').dt
-            year, month, day = due_dt.year, due_dt.month, due_dt.day
-        except AttributeError:
+            year, month, day = self._stored_date(component.get('due').dt)
+        except (AttributeError, OverflowError):
             year, month, day = 0, 0, 0
 
         timer = Timer([])
@@ -408,19 +420,6 @@ class EventLoaderICS(LoaderICS):
         self.use_persian_calendar = cf.USE_PERSIAN_CALENDAR
         # tzlocal follows DST; a fixed offset taken now is wrong for dates on the other side of a change
         self.local_timezone = tz.tzlocal()
-
-    def _stored_date(self, dt):
-        """Convert an ICS date/datetime to the (year, month, day) used for storage.
-
-        Applies the same local-timezone and Persian conversions as DTSTART, so a
-        RECURRENCE-ID lines up with the master's generated occurrence dates.
-        """
-        if getattr(dt, "tzinfo", None) is not None:
-            dt = dt.astimezone(self.local_timezone)
-        year, month, day = dt.year, dt.month, dt.day
-        if self.use_persian_calendar:
-            year, month, day = convert_to_persian_date(year, month, day)
-        return (year, month, day)
 
     def parse_event(self, component, index, calendar_number, overrides=None):
         """Parse single event and add it to user_ics_events"""
