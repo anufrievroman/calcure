@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Presione ? para ver los atajos u otra tecla para continuar"
 TITLE_KEYS_GENERAL = "ATAJOS GENERALES"
 TITLE_KEYS_CALENDAR = "ATAJOS DEL CALENDARIO"
 TITLE_KEYS_JOURNAL  = "ATAJOS DEL DIARIO"
+TITLE_DESCRIPTIONS  = "DESCRIPCIONES DE EVENTOS"
 
 KEYS_GENERAL = {
         " Espacio ": "Cambiar entre el calendario y el diario",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Alternar evento como baja prioridad",
         "   d   ": "Alternar evento como terminado",
         "   .   ": "Alternar la privacidad del evento",
+        "   o   ": "Mostrar descripciones de eventos",
         "   C   ": "Importar eventos desde calcurse",
         "   R   ": "Regresar al mes actual",
         }
@@ -108,6 +110,8 @@ MSG_ERRORS        = "Han ocurrido errores. Vea info.log en su carpeta config."
 MSG_INPUT         = "Entrada incorrecta."
 MSG_GOTO          = "Ir a la fecha (YYYY/MM/DD): "
 MSG_GOTO_D        = "Ir a la fecha: "
+MSG_DESC_NONE     = "No hay descripciones de eventos este mes."
+MSG_DESC_HINT     = "j/k · Desplazar   Espacio · Página abajo   q · Cerrar"
 
 CALENDAR_HINT     = "Espacio · Ir al diario   a · Agregar evento  n/p · Cambiar mes   ? · Mostrar atajos"
 CALENDAR_HINT_D   = "Espacio · Ir al diario   a · Agregar evento  n/p · Cambiar día   ? · Mostrar atajos"

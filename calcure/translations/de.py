@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Drücken Sie ? für alle Tastenkombinationen oder eine andere T
 TITLE_KEYS_GENERAL = "ALLGEMEINE TASTENKOMBINATIONEN"
 TITLE_KEYS_CALENDAR = "KALENDER-TASTENKOMBINATIONEN"
 TITLE_KEYS_JOURNAL  = "JOURNAL-TASTENKOMBINATIONEN"
+TITLE_DESCRIPTIONS  = "EREIGNISBESCHREIBUNGEN"
 
 KEYS_GENERAL = {
         " Space ": "Zwischen Kalender und Journal wechseln",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Ereignis als niedrige Priorität markieren",
         "   d   ": "Ereignis als erledigt markieren",
         "   .   ": "Privatsphäre des Ereignisses umschalten",
+        "   o   ": "Ereignisbeschreibungen anzeigen",
         "   C   ": "Ereignisse aus calcurse importieren",
         "   R   ": "Zum aktuellen Monat (Tag) zurückkehren",
         }
@@ -108,6 +110,8 @@ MSG_ERRORS        = "Es sind Fehler aufgetreten. Siehe info.log im Konfiguration
 MSG_INPUT         = "Ungültige Eingabe."
 MSG_GOTO          = "Zum Datum gehen (JJJJ/MM/TT): "
 MSG_GOTO_D        = "Zum Datum gehen: "
+MSG_DESC_NONE     = "Keine Ereignisbeschreibungen in diesem Monat."
+MSG_DESC_HINT     = "j/k · Scrollen   Leertaste · Seite ab   q · Schließen"
 
 CALENDAR_HINT     = "Space · Zum Journal wechseln   a · Ereignis hinzufügen  n/p · Monat wechseln   ? · Alle Tastenkombinationen"
 CALENDAR_HINT_D   = "Space · Zum Journal wechseln   a · Ereignis hinzufügen  n/p · Tag wechseln   ? · Alle Tastenkombinationen"

@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Presse ? pour voir les combinaisons de touches ou toute autre t
 TITLE_KEYS_GENERAL = "GÉNÉRALE"
 TITLE_KEYS_CALENDAR = "CALENDRIER"
 TITLE_KEYS_JOURNAL = "JOURNAL"
+TITLE_DESCRIPTIONS = "DESCRIPTIONS DES ÉVÉNEMENTS"
 
 KEYS_GENERAL = {
         " Space ": "Basculer entre calendrier et journal",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Basculer l'événement en priorité basse",
         "   d   ": "Marquer l'événement comme terminé",
         "   .   ": "Activer la confidentialité des événements",
+        "   o   ": "Afficher les descriptions des événements",
         "   C   ": "Importer des événements depuis calcurse",
         "   R   ": "Revenir au mois (jour) en cours",
         }
@@ -107,6 +109,8 @@ MSG_WEATHER       = "La météo se charge..."
 MSG_ERRORS        = "Des erreurs se sont produites. Voir info.log dans votre dossier de configuration."
 MSG_GOTO          = "Aller au (YYYY/MM/DD): "
 MSG_GOTO_D        = "Aller au: "
+MSG_DESC_NONE     = "Aucune description d'événement ce mois-ci."
+MSG_DESC_HINT     = "j/k · Défiler   Espace · Page suivante   q · Fermer"
 MSG_INPUT         = "Entrée incorrecte."
 
 CALENDAR_HINT     = "Espace · Passer au journal  a · Ajouter un événement  n/p · Changer de mois  ? · Aider"

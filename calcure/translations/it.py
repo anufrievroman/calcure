@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Premi ? per visualizzare tutte le scorciatoie da tastiera o qua
 TITLE_KEYS_GENERAL = "SCORCIATOIE DA TASTIERA GENERALI"
 TITLE_KEYS_CALENDAR = "SCORCIATOIE DA TASTIERA PER IL CALENDARIO"
 TITLE_KEYS_JOURNAL  = "SCORCIATOIE DA TASTIERA PER IL DIARIO"
+TITLE_DESCRIPTIONS  = "DESCRIZIONI DEGLI EVENTI"
 
 KEYS_GENERAL = {
         " Barra spaziatrice ": "Cambia fra calendario e diario",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Imposta un evento come a bassa priorità",
         "   d   ": "Imposta un evento come fatto",
         "   .   ": "Imposta la privacy per un evento",
+        "   o   ": "Mostra descrizioni degli eventi",
         "   C   ": "Importa eventi da calcurse",
         "   R   ": "Ritorna al mese corrente (giorno)",
         }
@@ -107,6 +109,8 @@ MSG_WEATHER       = "Caricamento del meteo..."
 MSG_ERRORS        = "Si sono verificati degli errori. Consulta info.log nella cartella di configurazione."
 MSG_GOTO          = "Vai alla data (YYYY/MM/DD): "
 MSG_GOTO_D        = "Vai alla data: "
+MSG_DESC_NONE     = "Nessuna descrizione di evento questo mese."
+MSG_DESC_HINT     = "j/k · Scorri   Spazio · Pagina giù   q · Chiudi"
 MSG_INPUT         = "Inserimento errato."
 
 CALENDAR_HINT     = "Barra spaziatrice · Passa al diario   a · Aggiungi un evento  n/p · Cambia mese   ? · Mostra tutte le scorciatoie"

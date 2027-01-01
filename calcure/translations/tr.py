@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Tüm tuş atamalarını görmek için ? tuşuna veya devam etme
 TITLE_KEYS_GENERAL  = "GENEL TUŞ ATAMALARI"
 TITLE_KEYS_CALENDAR = "TAKVIM TUŞ ATAMALARI"
 TITLE_KEYS_JOURNAL  = "GÜNLÜK TUŞ ATAMALARI"
+TITLE_DESCRIPTIONS  = "ETKİNLİK AÇIKLAMALARI"
 
 KEYS_GENERAL = {
         " Space ": "Takvim ve günlük arasında geçiş yapma",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Etkinliği düşük öncelikli olarak değiştir",
         "   d   ": "Etkinliği tamamlandı olarak işaretle",
         "   .   ": "Etkinlik gizliliğini aç / kapat",
+        "   o   ": "Etkinlik açıklamalarını göster",
         "   C   ": "Calcurse'den etkinlikleri içe aktarma",
         "   R   ": "Geçerli aya (güne) dön",
         }
@@ -107,6 +109,8 @@ MSG_WEATHER       = "Hava durumu yükleniyor..."
 MSG_ERRORS        = "Hatalar oluştu. Yapılandırma klasörünüzdeki info.log dosyasına bakın."
 MSG_GOTO          = "Tarihe git (YYYY/MM/DD): "
 MSG_GOTO_D        = "Tarihe git: "
+MSG_DESC_NONE     = "Bu ay etkinlik açıklaması yok."
+MSG_DESC_HINT     = "j/k · Kaydır   Boşluk · Sayfa aşağı   q · Kapat"
 MSG_INPUT         = "Hatalı giriş."
 
 CALENDAR_HINT     = "Space · Günlüğe geç   a · Etkinlik ekle  n/p · Ayı değiştir   ? · Tüm tuş atamaları"

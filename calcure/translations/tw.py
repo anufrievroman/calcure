@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "按 ? 查看所有快捷鍵，或按任意鍵繼續。"
 TITLE_KEYS_GENERAL = "一般快捷鍵"
 TITLE_KEYS_CALENDAR = "日曆快捷鍵"
 TITLE_KEYS_JOURNAL  = "日誌快捷鍵"
+TITLE_DESCRIPTIONS  = "行程描述"
 
 KEYS_GENERAL = {
         " Space ": "切換日曆和日誌",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "標記行程為低優先級",
         "   d   ": "標記行程為已完成",
         "   .   ": "切換行程隱私設定",
+        "   o   ": "顯示行程描述",
         "   C   ": "從 Calcurse 匯入行程",
         "   R   ": "回到目前月份（天）",
         }
@@ -108,6 +110,8 @@ MSG_ERRORS        = "發生錯誤，詳情請查看配置資料夾中的 info.lo
 MSG_INPUT         = "輸入錯誤。"
 MSG_GOTO          = "前往日期(YYYY/MM/DD)："
 MSG_GOTO_D        = "前往日期："
+MSG_DESC_NONE     = "本月沒有行程描述。"
+MSG_DESC_HINT     = "j/k · 捲動   Space · 向下翻頁   q · 關閉"
 
 CALENDAR_HINT     = "Space · 切換至日誌   a · 新增行程   n/p · 切換月份   ? · 所有快捷鍵"
 CALENDAR_HINT_D   = "Space · 切換至日誌   a · 新增行程   n/p · 切換天數   ? · 所有快捷鍵"

@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Aperte ? para ver todas as combinações de teclas ou qualquer 
 TITLE_KEYS_GENERAL = "COMBINAÇÃO DE TECLAS GERAIS"
 TITLE_KEYS_CALENDAR = "COMBINAÇÃO DE TECLAS DO CALENDÁRIO"
 TITLE_KEYS_JOURNAL  = "COMBINAÇÃO DE TECLAS DO DIÁRIO"
+TITLE_DESCRIPTIONS  = "DESCRIÇÕES DOS EVENTOS"
 
 KEYS_GENERAL = {
         " Espaço ": "Muda entre calendário e diário",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Alternar evento como baixa prioridade",
         "   d   ": "Alternar evento como feito",
         "   .   ": "Alternar privacidade do evento",
+        "   o   ": "Mostrar descrições dos eventos",
         "   C   ": "Importar eventos do calcurse",
         "   R   ": "Retornar para o mês (dia) atual",
         }
@@ -107,6 +109,8 @@ MSG_WEATHER       = "Clima está carregando..."
 MSG_ERRORS        = "Ocorreram erros. Veja info.log na sua pasta de configuração."
 MSG_GOTO          = "Ir para a data (AAAA/MM/DD): "
 MSG_GOTO_D        = "Ir para a data: "
+MSG_DESC_NONE     = "Nenhuma descrição de evento neste mês."
+MSG_DESC_HINT     = "j/k · Rolar   Espaço · Página abaixo   q · Fechar"
 MSG_INPUT         = "Entrada incorreta."
 
 CALENDAR_HINT     = "Espaço · Mudar para diário   a · Adicionar evento  n/p · Mudar mês   ? · Todas as combinações de teclas"

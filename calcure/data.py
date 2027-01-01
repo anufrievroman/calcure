@@ -18,6 +18,7 @@ class AppState(enum.Enum):
     HELP = 3
     EXIT = 4
     WELCOME = 5
+    DESCRIPTIONS = 6
 
 
 class CalState(enum.Enum):
@@ -75,7 +76,7 @@ class UserEvent(Event):
 
     def __init__(self, item_id, year, month, day, name, repetition, frequency, status, privacy,
                                                     calendar_number=None, hour=None, minute=None, rrule=None,
-                                                    exdate=None, recurrence_ids=None):
+                                                    exdate=None, recurrence_ids=None, description=None):
         super().__init__(year, month, day, name)
         self.item_id = item_id
         self.repetition = repetition
@@ -89,6 +90,7 @@ class UserEvent(Event):
         self.exdate = exdate
         # Dates (year, month, day) whose RRULE instance is replaced by a RECURRENCE-ID override:
         self.recurrence_ids = recurrence_ids or set()
+        self.description = description or ""
 
     def getDatetime(self):
         return datetime.datetime(self.year, self.month, self.day, self.hour or 0, self.minute or 0, tzinfo=tz.tzlocal())
@@ -98,7 +100,7 @@ class UserRepeatedEvent(Event):
     """Events that are repetitions of the original user events"""
 
     def __init__(self, item_id, year, month, day, name, status, privacy, calendar_number=None,
-                 hour=None, minute=None):
+                 hour=None, minute=None, description=None):
         super().__init__(year, month, day, name)
         self.item_id = item_id
         self.status = status
@@ -106,6 +108,7 @@ class UserRepeatedEvent(Event):
         self.calendar_number = calendar_number
         self.hour = hour
         self.minute = minute
+        self.description = description or ""
 
 
 class Timer:
@@ -428,7 +431,8 @@ class RepeatedEvents(Events):
                     temp_day = event.day + rep*(event.frequency == Frequency.DAILY) + (7*rep*(event.frequency == Frequency.WEEKLY)) + (14*rep*(event.frequency == Frequency.BIWEEKLY))
                     year, month, day = self.calculate_recurring_events(temp_year, temp_month, temp_day, event.frequency)
                     self.add_item(UserRepeatedEvent(event.item_id, year, month, day, event.name, event.status,
-                                                    event.privacy, event.calendar_number))
+                                                    event.privacy, event.calendar_number,
+                                                    description=event.description))
 
             elif event.rrule:
                 dtstart = event.getDatetime()
@@ -466,7 +470,7 @@ class RepeatedEvents(Events):
                         continue
                     self.add_item(UserRepeatedEvent(event.item_id, date.year, date.month, date.day, event.name,
                                                     event.status, event.privacy, event.calendar_number,
-                                                    event.hour, event.minute))
+                                                    event.hour, event.minute, event.description))
 
     def calculate_recurring_events(self, year, month, day, frequency):
         """Calculate the date of recurring events so that they occur in the next month or year"""

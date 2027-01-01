@@ -438,6 +438,7 @@ class EventLoaderICS(LoaderICS):
 
         # Parameters of the event from ics file, if they exist:
         name = str(component.get('summary', ''))
+        description = str(component.get('description', '') or '')
         dt = None
         try:
             dt = component.get('dtstart').dt
@@ -507,7 +508,7 @@ class EventLoaderICS(LoaderICS):
         # Add event:
         new_event = UserEvent(event_id, year, month, day, name, repetition, frequency,
                               status, is_private, calendar_number, hour, minute, rrule, exdate,
-                              recurrence_ids)
+                              recurrence_ids, description=description)
         self.user_ics_events.add_item(new_event)
 
     def load(self):

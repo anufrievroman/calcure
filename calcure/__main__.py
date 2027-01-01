@@ -7,6 +7,7 @@ import time
 import sys
 import importlib
 import threading
+import textwrap
 from datetime import date
 
 import holidays
@@ -1022,6 +1023,79 @@ class JournalScreenView(View):
         journal_view.render()
 
 
+class DescriptionScreenView(View):
+    """Full-screen list of event descriptions for the displayed month"""
+
+    def __init__(self, stdscr, y, x, user_events, user_ics_events, screen):
+        super().__init__(stdscr, y, x)
+        self.user_events = user_events
+        self.user_ics_events = user_ics_events
+        self.screen = screen
+
+    def events_with_descriptions(self):
+        """Return events of the displayed month that have a description, sorted by date and time"""
+        repeated_user_events = RepeatedEvents(self.user_events, cf.USE_PERSIAN_CALENDAR, self.screen.year)
+        repeated_ics_events = RepeatedEvents(self.user_ics_events, cf.USE_PERSIAN_CALENDAR, self.screen.year)
+        events = (list(self.user_events.items)
+                  + list(repeated_user_events.items)
+                  + [event for event in self.user_ics_events.items if not getattr(event, "rrule", None)]
+                  + list(repeated_ics_events.items))
+        described = [event for event in events
+                     if event.year == self.screen.year and event.month == self.screen.month
+                     and getattr(event, "description", "")]
+        return sorted(described, key=lambda event: (event.day, event.hour is None, event.hour or 0, event.minute or 0))
+
+    def build_lines(self, width):
+        """Build the (text, color) lines of event headers and wrapped descriptions"""
+        lines = []
+        for event in self.events_with_descriptions():
+            color = EventView(self.stdscr, 0, 0, event, self.screen).color
+            time_string = ""
+            if getattr(event, "hour", None) is not None:
+                time_string = f"{event.hour:02}:{event.minute:02} "
+            if self.screen.privacy or getattr(event, "privacy", False):
+                title = cf.PRIVACY_ICON * len(event.name)
+                description = ""
+            else:
+                title = event.name
+                description = event.description
+            lines.append((f"{event.year:04}/{event.month:02}/{event.day:02} {time_string}{title}", color))
+            for paragraph in description.splitlines():
+                for wrapped in textwrap.wrap(paragraph, width=max(10, width - 2)) or [""]:
+                    lines.append((f"  {wrapped}", Color.DEFAULT))
+            lines.append(("", Color.DEFAULT))
+        if not lines:
+            lines.append((MSG_DESC_NONE, Color.UNIMPORTANT))
+        return lines
+
+    def render(self):
+        """Render the descriptions list on the screen"""
+        y_max, x_max = self.stdscr.getmaxyx()
+        if x_max < 6 or y_max < 4:
+            return
+        self.stdscr.clear()
+
+        month_names = MONTHS_PERSIAN if cf.USE_PERSIAN_CALENDAR else MONTHS
+        title = f"{TITLE_DESCRIPTIONS}: {month_names[self.screen.month - 1]} {self.screen.year}"
+        self.display_line(0, 1, title, Color.ACTIVE_PANE, cf.BOLD_TITLE, cf.UNDERLINED_TITLE)
+
+        lines = self.build_lines(max(20, x_max - 4))
+        visible = y_max - 3
+        max_scroll = max(0, len(lines) - visible)
+        self.screen.description_max_scroll = max_scroll
+        self.screen.description_scroll = min(max(0, self.screen.description_scroll), max_scroll)
+        for offset in range(visible):
+            index = self.screen.description_scroll + offset
+            if index >= len(lines):
+                break
+            text, color = lines[index]
+            self.display_line(2 + offset, 1, text, color)
+
+        if cf.SHOW_KEYBINDINGS:
+            clear_line(self.stdscr, y_max - 1)
+            self.display_line(y_max - 1, 0, MSG_DESC_HINT, Color.HINTS)
+
+
 class WelcomeScreenView(View):
     """Welcome screen displaying greeting info on the first run"""
 
@@ -1166,6 +1240,7 @@ def main(stdscr) -> None:
     daily_screen_view = DailyScreenView(stdscr, 0, 0, weather, user_events, user_ics_events,
                                         holidays, birthdays, user_tasks, user_ics_tasks, screen)
     journal_screen_view = JournalScreenView(stdscr, 0, 0, weather, user_tasks, user_ics_tasks, screen)
+    description_screen_view = DescriptionScreenView(stdscr, 0, 0, user_events, user_ics_events, screen)
     help_screen_view = HelpScreenView(stdscr, 0, 0, screen)
     welcome_screen_view = WelcomeScreenView(stdscr, 0, 0, screen)
     footer_view = FooterView(stdscr, 0, 0, screen)
@@ -1240,6 +1315,11 @@ def main(stdscr) -> None:
         elif screen.state == AppState.HELP:
             help_screen_view.render()
             control_help_screen(stdscr, screen)
+
+        # Event descriptions screen:
+        elif screen.state == AppState.DESCRIPTIONS:
+            description_screen_view.render()
+            control_description_screen(stdscr, screen)
 
         else:
             break
