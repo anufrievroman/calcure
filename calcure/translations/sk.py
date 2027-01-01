@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Stlačte ? na zobrazenie všetkých klávesových skratiek aleb
 TITLE_KEYS_GENERAL = "SPOLOČNÉ SKRATKY"
 TITLE_KEYS_CALENDAR = "SKRATKY PRE KALENDÁR"
 TITLE_KEYS_JOURNAL  = "SKRATKY PRE DENNÍK"
+TITLE_DESCRIPTIONS  = "POPISY UDALOSTÍ"
 
 KEYS_GENERAL = {
         " Medz ": "Prepnúť medzi kalendárom a denníkom",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Nastaviť/zrušiť nízku prioritu pre udalosť",
         "   d   ": "Označiť udalosť ako (ne)dokončenú",
         "   .   ": "Označiť udalosť ako súkromnú/verejnú",
+        "   o   ": "Zobraziť popisy udalostí",
         "   C   ": "Importovať udalosti z calcurse",
         "   R   ": "Vrátiť sa na aktuálny mesiac (deň)",
         }
@@ -108,6 +110,8 @@ MSG_ERRORS        = "Došlo k chybe. Otvorte info.log v priečinku s konfigurác
 MSG_INPUT         = "Neplatný vstup."
 MSG_GOTO          = "Prejsť na dátum (RRRR/MM/DD): "
 MSG_GOTO_D        = "Prejsť na dátum: "
+MSG_DESC_NONE     = "V tomto mesiaci nie sú žiadne popisy udalostí."
+MSG_DESC_HINT     = "j/k · Posun   Medzerník · Strana nadol   q · Zavrieť"
 
 CALENDAR_HINT     = "Medzera · Prepnúť na denník   a · Pridať udalosť  n/p · Zmeniť mesiac ? · Všetky skratky"
 CALENDAR_HINT_D   = "Medzera · Prepnúť na denník   a · Pridať udalosť  n/p · Zmeniť deň   ? · Všetky skratky"

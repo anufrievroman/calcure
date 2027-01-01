@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "按 ? 查看所有键位绑定，或按任意键继续。"
 TITLE_KEYS_GENERAL  = "通用键位绑定"
 TITLE_KEYS_CALENDAR = "日历键位绑定"
 TITLE_KEYS_JOURNAL  = "任务键位绑定"
+TITLE_DESCRIPTIONS  = "事件描述"
 
 KEYS_GENERAL = {
         " Space ": "切换日历和任务视图",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "标记事件为低优先级",
         "   d   ": "标记事件为已完成",
         "   .   ": "切换事件隐私模式",
+        "   o   ": "查看事件描述",
         "   C   ": "从 Calcurse 导入事件",
         "   R   ": "回到当前月（天）",
         }
@@ -108,6 +110,8 @@ MSG_ERRORS        = "发生错误。查看配置文件夹中的 info.log。"
 MSG_INPUT         = "输入有误。"
 MSG_GOTO          = "跳转至日期 (YYYY/MM/DD)："
 MSG_GOTO_D        = "跳转至日期："
+MSG_DESC_NONE     = "本月没有事件描述。"
+MSG_DESC_HINT     = "j/k · 滚动   Space · 向下翻页   q · 关闭"
 
 CALENDAR_HINT     = "Space · 切换到任务栏   a · 新增事件   n/p · 切换月份   ? · 所有键位绑定"
 CALENDAR_HINT_D   = "Space · 切换到任务栏   a · 新增事件   n/p · 切换日期   ? · 所有键位绑定"

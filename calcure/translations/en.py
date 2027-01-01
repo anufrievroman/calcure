@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Press ? to see all keybindings or any other key to continue."
 TITLE_KEYS_GENERAL = "GENERAL KEYBINDINGS"
 TITLE_KEYS_CALENDAR = "CALENDAR KEYBINDINGS"
 TITLE_KEYS_JOURNAL  = "JOURNAL KEYBINDINGS"
+TITLE_DESCRIPTIONS  = "EVENT DESCRIPTIONS"
 
 KEYS_GENERAL = {
         " Space ": "Switch between calendar and journal",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Toggle event as low priority",
         "   d   ": "Toggle event as done",
         "   .   ": "Toggle event privacy",
+        "   o   ": "Show event descriptions",
         "   C   ": "Import events from calcurse",
         "   R   ": "Return to current month (day)",
         }
@@ -108,6 +110,8 @@ MSG_ERRORS        = "Errors have occurred. See info.log in your config folder."
 MSG_INPUT         = "Incorrect input."
 MSG_GOTO          = "Go to date (YYYY/MM/DD): "
 MSG_GOTO_D        = "Go to date: "
+MSG_DESC_NONE     = "No event descriptions this month."
+MSG_DESC_HINT     = "j/k · Scroll   Space · Page down   q · Close"
 
 CALENDAR_HINT     = "Space · Switch to journal   a · Add event  n/p · Change month   ? · All keybindings"
 CALENDAR_HINT_D   = "Space · Switch to journal   a · Add event  n/p · Change day   ? · All keybindings"

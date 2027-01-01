@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Nyomj ?-t a gyorsbillentyűk listájához, vagy bármely más g
 TITLE_KEYS_GENERAL = "ÁLTALÁNOS BILLENTYŰK"
 TITLE_KEYS_CALENDAR = "NAPTÁR BILLENTYŰK"
 TITLE_KEYS_JOURNAL  = "NAPLÓ BILLENTYŰK"
+TITLE_DESCRIPTIONS  = "ESEMÉNYLEÍRÁSOK"
 
 KEYS_GENERAL = {
         " Space ": "Váltás a naptár és napló között",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Esemény alacsony prioritásúvá tétele",
         "   d   ": "Esemény késznek jelölése",
         "   .   ": "Esemény privátként jelölése",
+        "   o   ": "Eseményleírások megjelenítése",
         "   C   ": "Események importálása Calcurse-ból",
         "   R   ": "Vissza az aktuális hónaphoz (naphoz)",
         }
@@ -108,6 +110,8 @@ MSG_ERRORS        = "Hiba történt. Lásd info.log a konfigurációs mappában.
 MSG_INPUT         = "Hibás bemenet."
 MSG_GOTO          = "Ugrás dátumra (ÉÉÉÉ/HH/NN): "
 MSG_GOTO_D        = "Ugrás dátumra: "
+MSG_DESC_NONE     = "Ebben a hónapban nincsenek eseményleírások."
+MSG_DESC_HINT     = "j/k · Görgetés   Szóköz · Oldal le   q · Bezárás"
 
 CALENDAR_HINT     = "Space · Váltás naplóhoz   a · Esemény hozzáadása  n/p · Hónap váltása   ? · Súgó"
 CALENDAR_HINT_D   = "Space · Váltás naplóhoz   a · Esemény hozzáadása  n/p · Nap váltása   ? · Súgó"

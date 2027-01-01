@@ -9,6 +9,7 @@ MSG_WELCOME_5 = "Pritisni ? za prikaz ukazov ali poljubno drugo tipko za nadalje
 TITLE_KEYS_GENERAL = "SPLOŠNI UKAZI"
 TITLE_KEYS_CALENDAR = "UPRAVLJANJE S KOLEDARJEM"
 TITLE_KEYS_JOURNAL  = "UPRAVLJANJE Z DNEVNIKOM"
+TITLE_DESCRIPTIONS  = "OPISI DOGODKOV"
 
 KEYS_GENERAL = {
         " Presl.": "Preklopi med koledarjem in dnevnikom",
@@ -34,6 +35,7 @@ KEYS_CALENDAR = {
         "   l   ": "Označi/odznači dogodek kot nizkoprioriteten",
         "   d   ": "Označi/odznači dogodek kot končan",
         "   .   ": "Vklopi/izklopi zasebnost za dogodek",
+        "   o   ": "Prikaži opise dogodkov",
         "   C   ": "Uvozi dogodke iz programa Calcurse",
         "   R   ": "Vrni se na trenutni mesec (dan)",
         }
@@ -108,6 +110,8 @@ MSG_ERRORS        = "Prišlo je do napak. Poglej info.log v svoji konfiguracijsk
 MSG_INPUT         = "Neveljaven vnos."
 MSG_GOTO          = "Pojdi na datum (LLLL/MM/DD): "
 MSG_GOTO_D        = "Pojdi na datum: "
+MSG_DESC_NONE     = "Ta mesec ni opisov dogodkov."
+MSG_DESC_HINT     = "j/k · Pomikanje   Preslednica · Stran dol   q · Zapri"
 
 CALENDAR_HINT     = "Presledek · Preklopi na dnevnik   a · Dodaj dogodek  n/p · Zamenjaj mesec   ? · Vsi ukazi"
 CALENDAR_HINT_D   = "Presledek · Preklopi na dnevnik   a · Dodaj dogodek  n/p · Zamenjaj dan   ? · Vsi ukazi"

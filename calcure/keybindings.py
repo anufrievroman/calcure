@@ -39,6 +39,7 @@ KEY_EDIT              = "e"   # r is a permanent alias
 KEY_MOVE              = "m"
 KEY_MOVE_IN_MONTH     = "M"
 KEY_PRIVACY_ITEM      = "."
+KEY_DESCRIPTION       = "o"
 
 # Journal-only task actions
 KEY_TIMER             = "t"
@@ -89,6 +90,7 @@ if _keybindings_file.exists():
         KEY_MOVE              = _b.get("key_move",              KEY_MOVE)
         KEY_MOVE_IN_MONTH     = _b.get("key_move_in_month",     KEY_MOVE_IN_MONTH)
         KEY_PRIVACY_ITEM      = _b.get("key_privacy_item",      KEY_PRIVACY_ITEM)
+        KEY_DESCRIPTION       = _b.get("key_description",       KEY_DESCRIPTION)
         KEY_TIMER             = _b.get("key_timer",             KEY_TIMER)
         KEY_TIMER_RESET       = _b.get("key_timer_reset",       KEY_TIMER_RESET)
         KEY_TIMERS_TOGGLE     = _b.get("key_timers_toggle",     KEY_TIMERS_TOGGLE)
@@ -124,7 +126,7 @@ CALENDAR_KEYS = list(dict.fromkeys([
     KEY_VIEW_DAILY, KEY_VIEW_WEEKLY, KEY_VIEW_WEEK_NUMBERS,
     KEY_ADD, KEY_ADD_EXTRA,
     KEY_IMPORTANT, KEY_LOW, KEY_UNMARK, KEY_DONE, KEY_DELETE, KEY_EDIT,
-    KEY_MOVE, KEY_MOVE_IN_MONTH, KEY_PRIVACY_ITEM,
+    KEY_MOVE, KEY_MOVE_IN_MONTH, KEY_PRIVACY_ITEM, KEY_DESCRIPTION,
     KEY_IMPORT, KEY_RELOAD, KEY_QUIT, KEY_HELP, KEY_SWITCH, KEY_SPLIT, KEY_PRIVACY,
 ] + _FIXED_NAV + _FIXED_ACT))
 
@@ -143,3 +145,8 @@ JOURNAL_KEYS = list(dict.fromkeys([
 ]))
 
 HELP_KEYS = list(dict.fromkeys([KEY_SWITCH, KEY_HELP, KEY_QUIT, "^[", "\x7f"]))
+
+DESCRIPTION_KEYS = list(dict.fromkeys([
+    "j", "k", "KEY_UP", "KEY_DOWN", "KEY_PPAGE", "KEY_NPAGE",
+    KEY_SWITCH, KEY_HELP, KEY_QUIT, "^[", "\x1b", "\x7f",
+]))

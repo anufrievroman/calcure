@@ -228,6 +228,11 @@ def control_monthly_screen(stdscr, screen, user_events, importer):
             if confirmed:
                 importer.import_events_from_calcurse()
 
+        # Show descriptions of the events of this month:
+        if screen.key == KEY_DESCRIPTION:
+            screen.description_scroll = 0
+            screen.state = AppState.DESCRIPTIONS
+
         # Other actions:
         if screen.key == KEY_PRIVACY:
             screen.privacy = not screen.privacy
@@ -372,6 +377,11 @@ def control_daily_screen(stdscr, screen, user_events, importer):
         # Reload:
         if screen.key == KEY_RELOAD:
             screen.reload_data = True
+
+        # Show descriptions of the events of this month:
+        if screen.key == KEY_DESCRIPTION:
+            screen.description_scroll = 0
+            screen.state = AppState.DESCRIPTIONS
 
         # Change the view:
         if screen.key == KEY_VIEW_DAILY:
@@ -545,6 +555,11 @@ def control_weekly_screen(stdscr, screen, user_events, importer):
 
         if screen.key == KEY_RELOAD:
             screen.reload_data = True
+
+        # Show descriptions of the events of this month:
+        if screen.key == KEY_DESCRIPTION:
+            screen.description_scroll = 0
+            screen.state = AppState.DESCRIPTIONS
 
         if screen.key == KEY_PRIVACY:
             screen.privacy = not screen.privacy
@@ -739,6 +754,26 @@ def control_help_screen(stdscr, screen):
     """Process user input on the help screen"""
     # Handle keys to exit the help screen:
     if screen.key in [KEY_SWITCH, KEY_HELP, KEY_QUIT, "^[", "\x7f"]:
+        screen.state = AppState.CALENDAR
+
+
+@safe_run
+@block_until_valid_input(accepted_keys=DESCRIPTION_KEYS)
+def control_description_screen(stdscr, screen):
+    """Process user input on the event descriptions screen"""
+    y_max, _ = stdscr.getmaxyx()
+    page = max(1, y_max - 4)
+    max_scroll = max(0, getattr(screen, "description_max_scroll", 0))
+
+    if screen.key in ["j", "KEY_DOWN"]:
+        screen.description_scroll = min(max_scroll, screen.description_scroll + 1)
+    elif screen.key in ["k", "KEY_UP"]:
+        screen.description_scroll = max(0, screen.description_scroll - 1)
+    elif screen.key in ["KEY_NPAGE", KEY_SWITCH]:
+        screen.description_scroll = min(max_scroll, screen.description_scroll + page)
+    elif screen.key == "KEY_PPAGE":
+        screen.description_scroll = max(0, screen.description_scroll - page)
+    elif screen.key in [KEY_HELP, KEY_QUIT, "^[", "\x1b", "\x7f"]:
         screen.state = AppState.CALENDAR
 
 
